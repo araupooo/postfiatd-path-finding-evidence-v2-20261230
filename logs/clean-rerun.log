@@ -1,0 +1,19 @@
+PASS pathfinder_class
+PASS pathfinder_ctor
+PASS ripple_line_cache
+PASS pathfinder_utils
+PASS get_path_finder
+PASS init_path_table
+PASS dedup_unique
+PASS order_book_traversal
+PASS cheapest_path
+9 passed, 0 failed
+PASS C01 src/xrpld/app/paths/Pathfinder.h:36-45 class Pathfinder pathfinder_class
+PASS C02 src/xrpld/app/paths/Pathfinder.cpp:161-170 Pathfinder::Pathfinder( pathfinder_ctor
+PASS C03 src/xrpld/app/paths/RippleLineCache.h:32-40 Used by Pathfinder ripple_line_cache
+PASS C04 src/xrpld/app/paths/detail/PathfinderUtils.h:18-30 PATHFINDERUTILS pathfinder_utils
+PASS C05 src/xrpld/app/paths/PathRequest.cpp:481-490 getPathFinder get_path_finder
+PASS C06 src/xrpld/app/main/Application.cpp:1304-1310 initPathTable init_path_table
+pin 0085a1ff885d6a446369cf73a4430f75af22be55
+6 verified, 0 failed
+clean rerun passed
