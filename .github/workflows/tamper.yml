@@ -1,0 +1,14 @@
+name: tamper-expected-failure
+on:
+  workflow_dispatch:
+jobs:
+  tamper:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mutate citation needle and expect verifier failure
+        run: |
+          sed -i 's/class Pathfinder/TAMPERED-NEEDLE/' INDEX.md
+          echo "mutated class Pathfinder to TAMPERED-NEEDLE in INDEX.md"
+          grep TAMPERED-NEEDLE INDEX.md
+          python3 verify_upstream.py
