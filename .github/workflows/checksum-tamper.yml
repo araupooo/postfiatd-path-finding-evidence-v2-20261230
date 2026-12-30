@@ -1,0 +1,14 @@
+name: checksum-tamper-expected-failure
+on:
+  workflow_dispatch:
+jobs:
+  checksum-tamper:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Modify manifested INDEX.md and expect checksum rejection
+        run: |
+          sed -i 's/class Pathfinder/TAMPERED-NEEDLE/' INDEX.md
+          echo "modified manifested file: INDEX.md"
+          grep TAMPERED-NEEDLE INDEX.md
+          sha256sum -c MANIFEST.sha256
